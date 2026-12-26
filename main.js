@@ -151,7 +151,7 @@ function makePlanet(texturePath, size, orbitRadius, orbitSpeed, tilt = 0, glowCo
 }
 
 // Mars - Photography
-const mars    = makePlanet('./textures/planet1.jpg', 8,  80,  0.003,  0, 0xff4422);
+const mars    = makePlanet('./textures/planet1.jpg', 5.6, 100, 0.003, 0, 0xff4422); // 4/5 the size of Venus
 
 // Saturn - Videos
 const saturn  = makePlanet('./textures/planet2.jpg', 12, 150, 0.0018, 0, 0xffe599);
@@ -175,8 +175,14 @@ const neptune = makePlanet('./textures/planet3.jpg', 10, 230, 0.001,  0, 0x4466f
 const xiaola  = makePlanet('./textures/planet4.jpg', 7,  60, 0.0042, 0, 0xffc266);
 xiaola.pivot.rotation.y = 2; // start away from the other planets
 
+// Earth - page coming later (between Venus and Mars, same size as Venus)
+// To change its look, replace public/textures/earth.jpg
+const earth   = makePlanet('./textures/earth.jpg', 7, 80, 0.0036, 0, 0x4db8ff);
+earth.pivot.rotation.y = 4; // start away from the other planets
+
 const planets = [
   { ...xiaola,  name: '小辣 · Mandarin', page: 'xiaola/index.html', color: '#f0c27a' },
+  { ...earth,   name: 'Earth',       page: null,               color: '#5fe0c0' }, // set page once it exists
   { ...mars,    name: 'Photography', page: 'photography.html', color: '#ff6b6b' },
   { ...saturn,  name: 'Videos',      page: 'videos.html',      color: '#ffe599' },
   { ...neptune, name: 'Projects',    page: 'projects.html',    color: '#64b5f6' },
@@ -196,6 +202,7 @@ function makeOrbitLine(radius) {
 
 scene.add(makeOrbitLine(60));
 scene.add(makeOrbitLine(80));
+scene.add(makeOrbitLine(100));
 scene.add(makeOrbitLine(150));
 scene.add(makeOrbitLine(230));
 
@@ -286,7 +293,7 @@ document.addEventListener('click', (e) => {
   if (hits.length > 0) {
     const hit = hits[0].object;
     const planet = planets.find(p => p.mesh === hit);
-    if (planet) {
+    if (planet && planet.page) {
       spawnRipple(e.clientX, e.clientY, planet.color);
       setTimeout(() => { window.location.href = planet.page; }, 400);
     }
