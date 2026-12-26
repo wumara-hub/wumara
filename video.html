@@ -401,14 +401,23 @@
       const comments = [];
       snap.forEach(doc => comments.push(doc.data()));
       comments.sort((a, b) => b.createdAt - a.createdAt);
-      list.innerHTML = comments.length === 0
-        ? '<div style="color:rgba(42,31,20,0.25);font-size:13px;font-style:italic;">No reflections yet — be the first.</div>'
-        : comments.map(c => `
-            <div class="comment">
-              <div class="comment-text">${c.text}</div>
-              <div class="comment-meta">Anonymous · ${c.time}</div>
-            </div>
-          `).join('');
+      if (comments.length === 0) {
+        list.innerHTML = '<div style="color:rgba(42,31,20,0.25);font-size:13px;font-style:italic;">No reflections yet — be the first.</div>';
+        return;
+      }
+      // Visitors' words are added as plain text, so nobody can post code that runs on the site
+      list.replaceChildren(...comments.map(c => {
+        const box = document.createElement('div');
+        const text = document.createElement('div');
+        const meta = document.createElement('div');
+        box.className = 'comment';
+        text.className = 'comment-text';
+        meta.className = 'comment-meta';
+        text.textContent = c.text;
+        meta.textContent = `Anonymous · ${c.time}`;
+        box.append(text, meta);
+        return box;
+      }));
     }
 
     document.getElementById('comment-submit').addEventListener('click', async () => {

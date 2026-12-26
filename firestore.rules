@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Video pages: anyone can read and leave a reaction or a comment, nobody can edit or delete
+    match /emojis/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['videoId', 'emoji'])
+        && request.resource.data.videoId is string && request.resource.data.videoId.size() < 100
+        && request.resource.data.emoji is string && request.resource.data.emoji.size() < 10;
+    }
+    match /comments/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['videoId', 'text', 'time', 'createdAt'])
+        && request.resource.data.videoId is string && request.resource.data.videoId.size() < 100
+        && request.resource.data.text is string && request.resource.data.text.size() < 5000
+        && request.resource.data.time is string && request.resource.data.time.size() < 40
+        && request.resource.data.createdAt is number;
+    }
+
+    // 2027 dashboard: each signed-in person can only reach their own entries and photos
+    match /vision2027/{uid}/{rest=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

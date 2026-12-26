@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#14261c">
+  <meta name="theme-color" content="#1a3e28">
   <title>Wumara — 2027</title>
   <link rel="stylesheet" href="/earth/style.css">
 </head>
 <body>
-  <header class="hero">
-    <svg id="scene" role="img" aria-label="An explorer walking a trail from a lake to a mountain summit, marking progress through 2027"></svg>
+  <header class="hero" id="hero">
+    <div id="scene" role="img" aria-label="An explorer walking a trail from a lake to a mountain summit, marking progress through 2027"></div>
     <canvas id="weather" aria-hidden="true"></canvas>
     <a href="index.html" class="back">← Universe</a>
     <div class="progress">
-      <h1>2027</h1>
+      <h1 id="title">2027</h1>
       <p class="pct"><b id="pct">0%</b> <span id="dayOf"></span></p>
       <p id="find"></p>
     </div>
     <div class="wx">
-      <button id="wxBtn" aria-expanded="false" aria-controls="wxPanel"><span id="temp">--</span><span id="wxText">Loading weather</span></button>
+      <button id="wxBtn" aria-expanded="false" aria-controls="wxPanel"><span id="temp"></span><span id="wxText">Loading weather</span></button>
       <div id="wxPanel" hidden>
         <form id="placeForm"><label for="place">Location</label><div class="row"><input id="place" autocomplete="off" placeholder="City"><button>Find</button></div></form>
         <ul id="places"></ul>
@@ -31,45 +31,101 @@
     </div>
   </header>
 
-  <div class="peek">
-    <label for="peek">Look ahead</label>
-    <div class="slide"><input type="range" id="peek" min="0" max="364" value="0"><div class="months" aria-hidden="true"></div></div>
-    <output id="peekOut" for="peek"></output>
-    <button id="peekOff" hidden>Back to today</button>
+  <div class="bar-top">
+    <nav aria-label="Dashboard pages">
+      <a href="#trail">Trail</a><a href="#journal">Journal</a><a href="#basecamp">Basecamp</a><a href="#lookout">Lookout</a>
+    </nav>
+    <div class="account"><span id="who"></span><button id="signBtn">Sign in to sync</button></div>
   </div>
+  <p id="notice" role="status" hidden></p>
 
-  <main>
-    <div class="col">
-    <section class="cal" aria-labelledby="calTitle">
-      <div class="head">
-        <h2 id="calTitle"></h2>
-        <div class="tools"><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button><button id="viewBtn">Whole year</button></div>
-      </div>
-      <div id="calBody"></div>
-      <div id="dayPanel" class="day"></div>
-    </section>
-
-    <section class="goals" aria-labelledby="gTitle">
-      <div class="head"><h2 id="gTitle">Goals</h2><span class="count" id="gCount"></span></div>
-      <form class="add" data-kind="goals"><input name="text" required maxlength="200" placeholder="What are you aiming for?" aria-label="New goal"><input name="date" type="date" aria-label="Target date"><button>Add</button></form>
-      <ul id="goals" class="goal-list"></ul>
-    </section>
+  <!-- TRAIL: the main page -->
+  <main id="page-trail" hidden>
+    <div class="peek">
+      <label for="peek">Look ahead</label>
+      <div class="slide"><input type="range" id="peek" min="0" max="364" value="0" autocomplete="off"><div class="months" aria-hidden="true"></div></div>
+      <output id="peekOut" for="peek"></output>
+      <button id="peekOff" hidden>Back to today</button>
     </div>
-    <div class="col">
-    <section class="tasks" aria-labelledby="tTitle">
-      <div class="head"><h2 id="tTitle">Tasks</h2><span class="count" id="tCount"></span></div>
-      <form class="add" data-kind="tasks"><input name="text" required maxlength="200" placeholder="What needs to get done?" aria-label="New task"><input name="date" type="date" aria-label="Due date"><button>Add</button></form>
-      <ul id="tasks" class="list"></ul>
-    </section>
-
-    <section class="reminders" aria-labelledby="rTitle">
-      <div class="head"><h2 id="rTitle">Reminders</h2></div>
-      <form class="add" data-kind="reminders"><input name="text" required maxlength="200" placeholder="What should you remember?" aria-label="New reminder"><input name="date" type="date" required aria-label="Date"><button>Add</button></form>
-      <ul id="reminders" class="list"></ul>
-    </section>
+    <div class="board">
+      <div class="col">
+        <section class="cal" aria-labelledby="calTitle">
+          <div class="head">
+            <h2 id="calTitle"></h2>
+            <div class="tools"><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button><button id="viewBtn">Whole year</button></div>
+          </div>
+          <div id="calBody"></div>
+          <div id="dayPanel" class="day"></div>
+        </section>
+        <section class="goals" aria-labelledby="gTitle">
+          <div class="head"><h2 id="gTitle">Goals</h2><span class="count" id="gCount"></span></div>
+          <form class="add" data-kind="goal"><input name="text" required maxlength="200" placeholder="What are you aiming for?" aria-label="New goal"><input name="date" type="date" aria-label="Target date"><button>Add</button></form>
+          <ul id="goals" class="goal-list"></ul>
+        </section>
+      </div>
+      <div class="col">
+        <section class="tasks" aria-labelledby="tTitle">
+          <div class="head"><h2 id="tTitle">Tasks</h2><span class="count" id="tCount"></span></div>
+          <form class="add" data-kind="task"><input name="text" required maxlength="200" placeholder="What needs to get done?" aria-label="New task"><input name="date" type="date" aria-label="Due date"><button>Add</button>
+            <label class="check" id="meanNew"><input type="checkbox" name="meaningful"> Meaningful: finishing it earns gear</label></form>
+          <ul id="tasks" class="list"></ul>
+        </section>
+        <section class="reminders" aria-labelledby="rTitle">
+          <div class="head"><h2 id="rTitle">Reminders</h2></div>
+          <form class="add" data-kind="reminder"><input name="text" required maxlength="200" placeholder="What should you remember?" aria-label="New reminder"><input name="date" type="date" required aria-label="Date"><button>Add</button></form>
+          <ul id="reminders" class="list"></ul>
+        </section>
+        <section class="pack" aria-labelledby="pTitle">
+          <div class="head"><h2 id="pTitle">Earned gear</h2>
+            <label class="switch"><input type="checkbox" role="switch" id="earn"><span id="earnText"></span></label></div>
+          <p id="packText"></p>
+          <ul id="pack"></ul>
+        </section>
+      </div>
     </div>
   </main>
-  <p class="saved" id="saved">Saved in this browser only, so it's private to this device.</p>
+
+  <!-- JOURNAL: a weekly check-in -->
+  <main id="page-journal" hidden>
+    <div class="weeks" id="weeks" role="group" aria-label="Weeks of 2027"></div>
+    <div class="board">
+      <section class="entry">
+        <div class="head"><h2 id="weekTitle"></h2><div class="tools"><button id="weekPrev" aria-label="Previous week">‹</button><button id="weekNext" aria-label="Next week">›</button></div></div>
+        <fieldset id="feel"><legend>How was the trail this week?</legend></fieldset>
+        <label>What went well?<textarea data-field="wins" rows="4"></textarea></label>
+        <label>What did you learn?<textarea data-field="lessons" rows="4"></textarea></label>
+        <label>What's next?<textarea data-field="next" rows="3"></textarea></label>
+      </section>
+      <section><div class="head"><h2>Past entries</h2></div><ul id="entries"></ul></section>
+    </div>
+  </main>
+
+  <!-- BASECAMP: a monthly review -->
+  <main id="page-basecamp" hidden>
+    <div class="board">
+      <section class="review">
+        <div class="head"><h2 id="campTitle"></h2><div class="tools"><button id="campPrev" aria-label="Previous month">‹</button><button id="campNext" aria-label="Next month">›</button></div></div>
+        <p id="campSum"></p>
+        <div id="campGoals"></div>
+      </section>
+      <section>
+        <div class="head"><h2>Before you head back up</h2></div>
+        <label>What helped most this month?<textarea data-camp="helped" rows="4"></textarea></label>
+        <label>What will you leave behind?<textarea data-camp="leave" rows="3"></textarea></label>
+        <label><span id="focusLabel"></span><textarea data-camp="focus" rows="3"></textarea></label>
+      </section>
+    </div>
+  </main>
+
+  <!-- LOOKOUT: a vision board -->
+  <main id="page-lookout" hidden>
+    <div class="look-head"><p>Photos of where you're headed. Drop them here or add them with the button.</p><label class="btn">Add photos<input type="file" id="files" accept="image/*" multiple></label></div>
+    <div id="wall"></div>
+    <dialog id="big"><img alt=""><button aria-label="Close">×</button></dialog>
+  </main>
+
+  <p class="saved" id="saved"></p>
+  <div id="toast" role="status"></div>
   <script type="module" src="/earth/app.js"></script>
 </body>
 </html>
