@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14261c">
+  <title>Wumara — 2027</title>
+  <link rel="stylesheet" href="/earth/style.css">
+</head>
+<body>
+  <header class="hero">
+    <svg id="scene" role="img" aria-label="An explorer walking a trail from a lake to a mountain summit, marking progress through 2027"></svg>
+    <canvas id="weather" aria-hidden="true"></canvas>
+    <a href="index.html" class="back">← Universe</a>
+    <div class="progress">
+      <h1>2027</h1>
+      <p class="pct"><b id="pct">0%</b> <span id="dayOf"></span></p>
+      <p id="find"></p>
+    </div>
+    <div class="wx">
+      <button id="wxBtn" aria-expanded="false" aria-controls="wxPanel"><span id="temp">--</span><span id="wxText">Loading weather</span></button>
+      <div id="wxPanel" hidden>
+        <form id="placeForm"><label for="place">Location</label><div class="row"><input id="place" autocomplete="off" placeholder="City"><button>Find</button></div></form>
+        <ul id="places"></ul>
+        <label for="skySel">Sky</label>
+        <select id="skySel">
+          <option value="live">Live weather</option><option value="day clear">Sunny</option><option value="day low">Low clouds</option><option value="day rain">Rain</option><option value="day snow">Snow</option><option value="golden clear">Sunset</option><option value="night clear">Night</option>
+        </select>
+        <p class="fine">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="peek">
+    <label for="peek">Look ahead</label>
+    <div class="slide"><input type="range" id="peek" min="0" max="364" value="0"><div class="months" aria-hidden="true"></div></div>
+    <output id="peekOut" for="peek"></output>
+    <button id="peekOff" hidden>Back to today</button>
+  </div>
+
+  <main>
+    <div class="col">
+    <section class="cal" aria-labelledby="calTitle">
+      <div class="head">
+        <h2 id="calTitle"></h2>
+        <div class="tools"><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button><button id="viewBtn">Whole year</button></div>
+      </div>
+      <div id="calBody"></div>
+      <div id="dayPanel" class="day"></div>
+    </section>
+
+    <section class="goals" aria-labelledby="gTitle">
+      <div class="head"><h2 id="gTitle">Goals</h2><span class="count" id="gCount"></span></div>
+      <form class="add" data-kind="goals"><input name="text" required maxlength="200" placeholder="What are you aiming for?" aria-label="New goal"><input name="date" type="date" aria-label="Target date"><button>Add</button></form>
+      <ul id="goals" class="goal-list"></ul>
+    </section>
+    </div>
+    <div class="col">
+    <section class="tasks" aria-labelledby="tTitle">
+      <div class="head"><h2 id="tTitle">Tasks</h2><span class="count" id="tCount"></span></div>
+      <form class="add" data-kind="tasks"><input name="text" required maxlength="200" placeholder="What needs to get done?" aria-label="New task"><input name="date" type="date" aria-label="Due date"><button>Add</button></form>
+      <ul id="tasks" class="list"></ul>
+    </section>
+
+    <section class="reminders" aria-labelledby="rTitle">
+      <div class="head"><h2 id="rTitle">Reminders</h2></div>
+      <form class="add" data-kind="reminders"><input name="text" required maxlength="200" placeholder="What should you remember?" aria-label="New reminder"><input name="date" type="date" required aria-label="Date"><button>Add</button></form>
+      <ul id="reminders" class="list"></ul>
+    </section>
+    </div>
+  </main>
+  <p class="saved" id="saved">Saved in this browser only, so it's private to this device.</p>
+  <script type="module" src="/earth/app.js"></script>
+</body>
+</html>

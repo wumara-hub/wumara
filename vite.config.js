@@ -15,6 +15,7 @@ export default defineConfig({
         collageCore: resolve(__dirname, 'collage-core.html'),
         video: resolve(__dirname, 'video.html'),
         projects: resolve(__dirname, 'projects.html'),
+        earth: resolve(__dirname, 'earth.html'),
         secret: resolve(__dirname, 'secret.html'),
       }
     }

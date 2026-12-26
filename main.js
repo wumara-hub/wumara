@@ -175,14 +175,14 @@ const neptune = makePlanet('./textures/planet3.jpg', 10, 230, 0.001,  0, 0x4466f
 const xiaola  = makePlanet('./textures/planet4.jpg', 7,  60, 0.0042, 0, 0xffc266);
 xiaola.pivot.rotation.y = 2; // start away from the other planets
 
-// Earth - page coming later (between Venus and Mars, same size as Venus)
+// Earth - 2027 vision dashboard (between Venus and Mars, same size as Venus)
 // To change its look, replace public/textures/earth.jpg
 const earth   = makePlanet('./textures/earth.jpg', 7, 80, 0.0036, 0, 0x4db8ff);
 earth.pivot.rotation.y = 4; // start away from the other planets
 
 const planets = [
   { ...xiaola,  name: '小辣 · Mandarin', page: 'xiaola/index.html', color: '#f0c27a' },
-  { ...earth,   name: 'Earth',       page: null,               color: '#5fe0c0' }, // set page once it exists
+  { ...earth,   name: '2027 Vision', page: 'earth.html',       color: '#5fe0c0' },
   { ...mars,    name: 'Photography', page: 'photography.html', color: '#ff6b6b' },
   { ...saturn,  name: 'Videos',      page: 'videos.html',      color: '#ffe599' },
   { ...neptune, name: 'Projects',    page: 'projects.html',    color: '#64b5f6' },
