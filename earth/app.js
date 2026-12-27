@@ -72,8 +72,6 @@ function drawScene() {
   scene.setProgress(q, month, pct, earned());
   $('pct').textContent = pct;
   $('dayOf').textContent = n < 0 ? `${plural(-n, 'day')} until you set off` : n >= DAYS ? 'You made the summit' : `Day ${n + 1} of ${DAYS}`;
-  const next = MONTHLY[month + 1]?.text;
-  $('find').textContent = n < 0 || n >= DAYS ? '' : next ? `${MONTHS[month + 1]}: ${next[0].toLowerCase()}${next.slice(1)}` : 'The summit is close';
   scene.setFlags(store.all('goal').filter(g => g.reached).map(g => ({ text: g.text, frac: Math.max(0.012, Math.min(1, dayNo(parse(g.reached)) / DAYS)) })));
   if (!peeking) $('peek').value = Math.max(0, Math.min(DAYS - 1, n));
   $('peekOff').hidden = !peeking;
